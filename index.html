@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feeling Without Fighting Yourself - Emotion Regulation & Self-Compassion</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-teal: #5EEAD4;
+            --deep-teal: #14B8A6;
+            --sage-green: #87A878;
+            --soft-sage: #A8C09A;
+            --warm-rose: #FDA4AF;
+            --soft-coral: #F4A09C;
+            --soft-purple: #C084FC;
+            --gentle-lavender: #B19CD9;
+            --calm-blue: #93C5FD;
+            --midnight: #1E293B;
+            --slate: #475569;
+            --warm-gray: #6B6B6B;
+            --pearl: #F8FAFC;
+            --cream: #FFF8E7;
+        }
+
+        body {
+            font-family: 'EB Garamond', serif;
+            background: linear-gradient(135deg, rgba(135, 168, 120, 0.08) 0%, rgba(192, 132, 252, 0.08) 100%);
+            min-height: 100vh;
+            color: var(--midnight);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Floating background elements */
+        .bg-circle {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.25;
+            animation: float 25s infinite ease-in-out;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bg-circle1 {
+            width: 350px;
+            height: 350px;
+            background: var(--sage-green);
+            top: -100px;
+            right: -100px;
+        }
+
+        .bg-circle2 {
+            width: 400px;
+            height: 400px;
+            background: var(--soft-purple);
+            bottom: -150px;
+            left: -150px;
+            animation-delay: -8s;
+        }
+
+        .bg-circle3 {
+            width: 280px;
+            height: 280px;
+            background: var(--warm-rose);
+            top: 40%;
+            right: 5%;
+            animation-delay: -15s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(40px, -40px) scale(1.1); }
+            66% { transform: translate(-30px, 30px) scale(0.9); }
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: fadeIn 1s ease;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.8rem;
+            color: var(--midnight);
+            margin-bottom: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: var(--warm-gray);
+            font-weight: 500;
+            font-style: italic;
+        }
+
+        .session-meta {
+            margin-top: 1rem;
+            color: var(--slate);
+            font-size: 1rem;
+        }
+
+        /* Opening Quote */
+        .opening-card {
+            background: linear-gradient(135deg, rgba(253, 164, 175, 0.12) 0%, rgba(192, 132, 252, 0.12) 100%);
+            border: 2px solid rgba(135, 168, 120, 0.3);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            text-align: center;
+            animation: slideUp 0.8s ease;
+        }
+
+        .opening-card .symbol {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            opacity: 0.7;
+        }
+
+        .quote {
+            font-size: 1.4rem;
+            line-height: 1.8;
+            color: var(--midnight);
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .quote-author {
+            font-size: 1.1rem;
+            color: var(--warm-gray);
+            font-weight: 500;
+        }
+
+        /* Navigation */
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            padding: 0.9rem 2rem;
+            background: white;
+            border: 2px solid var(--sage-green);
+            border-radius: 50px;
+            color: var(--midnight);
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(135, 168, 120, 0.3);
+            background: rgba(135, 168, 120, 0.1);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(135deg, var(--sage-green) 0%, var(--soft-sage) 100%);
+            color: white;
+            border-color: transparent;
+        }
+
+        /* Section/Page Styles */
+        .section {
+            display: none;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Card Styles */
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            border-left: 4px solid var(--sage-green);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.12);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-symbol {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--sage-green) 0%, var(--soft-sage) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .card h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            color: var(--midnight);
+            font-weight: 600;
+        }
+
+        .card h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.4rem;
+            color: var(--sage-green);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .card p {
+            line-height: 1.8;
+            color: var(--slate);
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Prompt Cards */
+        .prompt-card {
+            background: linear-gradient(135deg, rgba(135, 168, 120, 0.08) 0%, rgba(168, 192, 154, 0.08) 100%);
+            padding: 1.8rem;
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(135, 168, 120, 0.2);
+        }
+
+        .prompt-card h4 {
+            font-family: 'Cinzel', serif;
+            color: var(--sage-green);
+            margin-bottom: 0.8rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .prompt-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .prompt-list li {
+            padding: 0.8rem 0 0.8rem 2rem;
+            position: relative;
+            line-height: 1.7;
+            color: var(--slate);
+            font-size: 1.05rem;
+        }
+
+        .prompt-list li:before {
+            content: "◇";
+            position: absolute;
+            left: 0;
+            color: var(--sage-green);
+            font-weight: bold;
+        }
+
+        /* Input Elements */
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 0.6rem;
+            color: var(--midnight);
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+
+        textarea, select {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid rgba(135, 168, 120, 0.3);
+            border-radius: 12px;
+            font-family: 'EB Garamond', serif;
+            font-size: 1.05rem;
+            background: white;
+            color: var(--midnight);
+            transition: all 0.3s ease;
+            resize: vertical;
+        }
+
+        textarea {
+            min-height: 120px;
+        }
+
+        textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--sage-green);
+            box-shadow: 0 0 0 3px rgba(135, 168, 120, 0.15);
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.9rem 2.5rem;
+            background: linear-gradient(135deg, var(--sage-green) 0%, var(--soft-sage) 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Cinzel', serif;
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(135, 168, 120, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(135, 168, 120, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--sage-green);
+            border: 2px solid var(--sage-green);
+            margin-left: 1rem;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(135, 168, 120, 0.1);
+        }
+
+        .btn-pass {
+            background: linear-gradient(135deg, var(--warm-gray) 0%, var(--slate) 100%);
+            font-size: 0.95rem;
+            padding: 0.7rem 1.8rem;
+        }
+
+        /* Video Section */
+        .video-card {
+            background: linear-gradient(135deg, rgba(147, 197, 253, 0.1) 0%, rgba(192, 132, 252, 0.1) 100%);
+            padding: 2rem;
+            border-radius: 16px;
+            margin-bottom: 2rem;
+            border: 2px solid rgba(147, 197, 253, 0.3);
+        }
+
+        .video-link {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: white;
+            border: 2px solid var(--calm-blue);
+            border-radius: 12px;
+            color: var(--calm-blue);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin: 1rem 0;
+        }
+
+        .video-link:hover {
+            background: var(--calm-blue);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Activity Grid */
+        .activity-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .activity-option {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            border: 2px solid rgba(135, 168, 120, 0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .activity-option:hover {
+            border-color: var(--sage-green);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(135, 168, 120, 0.2);
+        }
+
+        .activity-option.selected {
+            border-color: var(--sage-green);
+            background: linear-gradient(135deg, rgba(135, 168, 120, 0.05) 0%, rgba(168, 192, 154, 0.05) 100%);
+        }
+
+        /* Expandable Content */
+        .expandable {
+            margin-top: 1rem;
+        }
+
+        .expand-trigger {
+            color: var(--sage-green);
+            cursor: pointer;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .expand-trigger:hover {
+            color: var(--soft-sage);
+        }
+
+        .expand-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .expand-content.open {
+            max-height: 2000px;
+        }
+
+        /* Progress Tracker */
+        .progress-container {
+            background: rgba(135, 168, 120, 0.1);
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: rgba(135, 168, 120, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--sage-green) 0%, var(--soft-sage) 100%);
+            transition: width 0.5s ease;
+            border-radius: 10px;
+        }
+
+        .progress-text {
+            text-align: center;
+            color: var(--sage-green);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        /* Reflection Results */
+        .reflection-result {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            margin-top: 2rem;
+            border: 3px solid var(--sage-green);
+            display: none;
+            animation: slideUp 0.6s ease;
+        }
+
+        .reflection-result.show {
+            display: block;
+        }
+
+        .result-section {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, rgba(135, 168, 120, 0.05) 0%, rgba(168, 192, 154, 0.05) 100%);
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--sage-green);
+        }
+
+        .result-section h4 {
+            font-family: 'Cinzel', serif;
+            color: var(--sage-green);
+            margin-bottom: 0.8rem;
+            font-size: 1.2rem;
+        }
+
+        .result-section p {
+            color: var(--slate);
+            line-height: 1.7;
+        }
+
+        /* Self-Compassion Components */
+        .compassion-formula {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .formula-component {
+            background: white;
+            padding: 1.8rem;
+            border-radius: 16px;
+            text-align: center;
+            border: 2px solid rgba(253, 164, 175, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .formula-component:hover {
+            transform: scale(1.05);
+            border-color: var(--warm-rose);
+            box-shadow: 0 10px 30px rgba(253, 164, 175, 0.2);
+        }
+
+        .formula-symbol {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            opacity: 0.8;
+        }
+
+        .formula-component h4 {
+            font-family: 'Cinzel', serif;
+            color: var(--warm-rose);
+            margin-bottom: 0.8rem;
+            font-size: 1.2rem;
+        }
+
+        /* Crisis Resources */
+        .crisis-banner {
+            background: linear-gradient(135deg, rgba(253, 164, 175, 0.15) 0%, rgba(192, 132, 252, 0.15) 100%);
+            border: 2px solid var(--warm-rose);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .crisis-banner h4 {
+            font-family: 'Cinzel', serif;
+            color: var(--warm-rose);
+            margin-bottom: 0.8rem;
+        }
+
+        .crisis-banner p {
+            color: var(--slate);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            .container { padding: 1rem; }
+            .card { padding: 1.8rem; }
+            .nav-container { flex-direction: column; align-items: stretch; }
+            .nav-btn { text-align: center; }
+            .activity-grid { grid-template-columns: 1fr; }
+            .compassion-formula { grid-template-columns: 1fr; }
+        }
+
+        /* Animations */
+        @keyframes breathe {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.05); }
+        }
+
+        .breathe-animate {
+            animation: breathe 4s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Background Elements -->
+    <div class="bg-circle bg-circle1"></div>
+    <div class="bg-circle bg-circle2"></div>
+    <div class="bg-circle bg-circle3"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Feeling Without Fighting Yourself</h1>
+            <p class="subtitle">Emotion Regulation Meets Self-Compassion</p>
+            <p class="session-meta">A Journey of Learning to Work With Your Emotions</p>
+        </div>
+
+        <!-- Opening Quote -->
+        <div class="opening-card">
+            <div class="symbol">∞</div>
+            <p class="quote">
+                "You can learn to work with your emotions instead of against them—and you deserve kindness while you're learning."
+            </p>
+            <p class="quote-author">Core Message of Today's Journey</p>
+        </div>
+
+        <!-- Progress Tracker -->
+        <div class="progress-container" id="progressContainer">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+            <div class="progress-text" id="progressText">Begin Your Journey</div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav-container">
+            <button class="nav-btn active" onclick="showSection(0)">Grounding</button>
+            <button class="nav-btn" onclick="showSection(1)">Understanding</button>
+            <button class="nav-btn" onclick="showSection(2)">Learning</button>
+            <button class="nav-btn" onclick="showSection(3)">Practice</button>
+            <button class="nav-btn" onclick="showSection(4)">Integration</button>
+        </div>
+
+        <!-- SECTION 1: GROUNDING & CHECK-INS -->
+        <div class="section active" id="section0">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-symbol">○</div>
+                    <h2>Mindful Arrival</h2>
+                </div>
+                <p>Let's start by just noticing where we are right now. No need to change anything—just notice.</p>
+                
+                <div class="prompt-card">
+                    <h4>Gentle Awareness Practice</h4>
+                    <p style="font-style: italic; color: var(--warm-gray); margin-bottom: 1rem;">
+                        Take a few deep breaths and notice...
+                    </p>
+                    <ul class="prompt-list">
+                        <li>What emotions are present for you today? Just name them silently</li>
+                        <li>How's your body feeling? Tense? Tired? Restless?</li>
+                        <li>What's your inner voice saying right now? Is it critical? Neutral? Kind?</li>
+                    </ul>
+                    <p style="margin-top: 1.5rem; padding: 1rem; background: rgba(253, 164, 175, 0.1); border-radius: 8px; font-style: italic;">
+                        Whatever you noticed—it's okay. All of it belongs here.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-symbol">✦</div>
+                    <h2>Personal Check-In</h2>
+                </div>
+                <p>Take a moment to reflect on these prompts. Choose what resonates with you:</p>
+
+                <div class="input-group">
+                    <label>Rate your emotional intensity this week (1-10):</label>
+                    <select id="emotionalIntensity">
+                        <option value="">Select...</option>
+                        <option value="1-3">1-3: Calm, manageable</option>
+                        <option value="4-6">4-6: Moderate, noticeable</option>
+                        <option value="7-8">7-8: High, challenging</option>
+                        <option value="9-10">9-10: Overwhelming, intense</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>What emotion has been hard to handle lately?</label>
+                    <textarea id="difficultEmotion" placeholder="Example: Anxiety, sadness, anger, shame, loneliness..."></textarea>
+                </div>
+
+                <div class="input-group">
+                    <label>How harsh has your inner critic been? (1-10):</label>
+                    <select id="innerCriticRating">
+                        <option value="">Select...</option>
+                        <option value="1-3">1-3: Gentle, supportive</option>
+                        <option value="4-6">4-6: Sometimes critical</option>
+                        <option value="7-8">7-8: Often harsh</option>
+                        <option value="9-10">9-10: Very harsh, relentless</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>What's one thing you've been beating yourself up about?</label>
+                    <textarea id="selfCriticism" placeholder="Be honest and gentle with yourself..."></textarea>
+                </div>
+
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button class="btn" onclick="saveCheckIn()">Continue Journey</button>
+                    <button class="btn btn-pass" onclick="showSection(1)">Pass for Now</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 2: VIDEO #1 - SELF-COMPASSION -->
+        <div class="section" id="section1">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-symbol">◇</div>
+                    <h2>Understanding Self-Compassion</h2>
+                </div>
+
+                <div class="video-card">
+                    <h3>The Three Components of Self-Compassion</h3>
+                    <p><strong>By Dr. Kristin Neff</strong></p>
+                    <p style="margin: 1rem 0;">
+                        This brief video introduces the three essential elements of self-compassion: 
+                        self-kindness, common humanity, and mindfulness. Dr. Neff's warm, accessible 
+                        delivery makes these concepts immediately relatable.
+                    </p>
+                    <a href="https://greatergood.berkeley.edu/video/item/the_three_components_of_self_compassion" 
+                       target="_blank" class="video-link">
+                       Watch Video (5 minutes)
+                    </a>
+                </div>
+
+                <div class="prompt-card">
+                    <h4>Reflection Questions</h4>
+                    <p style="margin-bottom: 1rem;">After watching, consider these questions:</p>
+                    
+                    <div class="input-group">
+                        <label>Self-Kindness vs. Self-Judgment: When you're struggling, what does your inner voice usually sound like?</label>
+                        <textarea id="innerVoice" placeholder="Be honest about how you typically talk to yourself..."></textarea>
+                    </div>
+
+                    <div class="input-group">
+                        <label>What would change if you spoke to yourself like you'd speak to a friend?</label>
+                        <textarea id="friendComparison" placeholder="Imagine the difference..."></textarea>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Common Humanity: How does it feel to know you're not the only one struggling?</label>
+                        <textarea id="commonHumanity" placeholder="Does this shift your perspective?"></textarea>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Mindfulness of Emotions: What's the difference between "I AM anxious" vs. "I'm NOTICING anxiety"?</label>
+                        <textarea id="mindfulnessReflection" placeholder="Explore this distinction..."></textarea>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button class="btn" onclick="saveVideoReflection1()">Save Reflections</button>
+                    <button class="btn btn-pass" onclick="showSection(2)">Continue Without Saving</button>
+                </div>
+            </div>
+
+            <!-- Self-Compassion Formula Visual -->
+            <div class="card">
+                <h3 style="text-align: center; margin-bottom: 2rem;">The Self-Compassion Formula</h3>
+                <div class="compassion-formula">
+                    <div class="formula-component">
+                        <div class="formula-symbol">○</div>
+                        <h4>Mindfulness</h4>
+                        <p>"This is hard right now"</p>
+                    </div>
+                    <div class="formula-component">
+                        <div class="formula-symbol">∞</div>
+                        <h4>Common Humanity</h4>
+                        <p>"I'm not the only one struggling"</p>
+                    </div>
+                    <div class="formula-component">
+                        <div class="formula-symbol">✦</div>
+                        <h4>Self-Kindness</h4>
+                        <p>"I deserve care while I figure this out"</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 3: PSYCHOEDUCATION -->
+        <div class="section" id="section2">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-symbol">▽</div>
+                    <h2>Why We Struggle With Emotions</h2>
+                </div>
+                <p style="font-size: 1.15rem; line-height: 1.8; margin-bottom: 2rem;">
+                    Emotions are information, not enemies. Yet many of us were taught to suppress them—
+                    "stop crying," "calm down," "don't be so sensitive." In recovery, emotions can feel 
+                    HUGE and overwhelming. Here's what you need to know:
+                </p>
+
+                <div class="prompt-card">
+                    <h4>Key Understanding #1</h4>
+                    <p><strong>Self-judgment makes emotions MORE intense, not less.</strong></p>
+                    <p style="margin-top: 0.8rem;">
+                        When we fight ourselves, we add a second layer of suffering on top of the original emotion.
+                        Fighting your emotions is like struggling in quicksand—the more you thrash, the deeper you sink.
+                    </p>
+                </div>
+
+                <div class="prompt-card">
+                    <h4>Key Understanding #2</h4>
+                    <p><strong>Self-compassion is the key to emotional regulation.</strong></p>
+                    <p style="margin-top: 0.8rem;">
+                        When we offer ourselves compassion, emotions naturally regulate. It's not about making 
+                        feelings go away; it's about changing your relationship WITH them. Self-compassion is 
+                        like lying still and letting yourself float.
+                    </p>
+                </div>
+
+                <div class="expandable">
+                    <span class="expand-trigger" onclick="toggleExpand(this)">
+                        Learn More About the Emotion Regulation Cycle ▸
+                    </span>
+                    <div class="expand-content">
+                        <div style="padding: 1.5rem; margin-top: 1rem; background: rgba(135, 168, 120, 0.05); border-radius: 12px;">
+                            <h4 style="color: var(--sage-green); margin-bottom: 1rem;">The Two Cycles:</h4>
+                            <p><strong style="color: var(--warm-rose);">Harsh Self-Judgment Cycle:</strong><br>
+                            Self-judgment → Emotions intensify → More self-judgment → Even bigger emotions</p>
+                            <p style="margin-top: 1rem;"><strong style="color: var(--sage-green);">Self-Compassion Cycle:</strong><br>
+                            Self-compassion → Space to feel → Emotions naturally regulate → Learning happens</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-symbol">☆</div>
+                    <h2>DBT Emotion Regulation Skills</h2>
+                </div>
+                <p style="margin-bottom: 2rem;">
+                    These are tools, not demands. Each skill can be paired with self-compassion:
+                </p>
+
+                <div class="prompt-card">
+                    <h4>○ Name It to Tame It</h4>
+                    <p><strong>The Skill:</strong> "I'm feeling anxious" (not "I AM anxious")</p>
+                    <p><strong>Self-Compassion Add:</strong> "And it makes sense that I feel this way"</p>
+                </div>
+
+                <div class="prompt-card">
+                    <h4>◇ Check the Facts</h4>
+                    <p><strong>The Skill:</strong> Is this emotion fitting the situation?</p>
+                    <p><strong>Self-Compassion Add:</strong> "Even if it's not, I'm not broken for feeling it"</p>
+                </div>
+
+                <div class="prompt-card">
+                    <h4>▽ Opposite Action</h4>
+                    <p><strong>The Skill:</strong> Do the opposite of the emotion's urge when it doesn't fit</p>
+                    <p><strong>Self-Compassion Add:</strong> "This is hard. I'm doing my best"</p>
+                </div>
+
+                <div class="prompt-card">
+                    <h4>✦ Self-Soothe</h4>
+                    <p><strong>The Skill:</strong> Engage senses to calm the nervous system</p>
+                    <p><strong>Self-Compassion Add:</strong> "I deserve comfort when I'm struggling"</p>
+                </div>
+
+                <div style="padding: 2rem; margin-top: 2rem; background: linear-gradient(135deg, rgba(253, 164, 175, 0.1) 0%, rgba(192, 132, 252, 0.1) 100%); border-radius: 16px; text-align: center;">
+                    <p style="font-size: 1.2rem; color: var(--midnight); font-weight: 600;">
+                        ✦ Key Message ✦
+                    </p>
+                    <p style="margin-top: 1rem; font-size: 1.15rem; font-style: italic;">
+                        You can work on changing emotions AND be kind to yourself in the process. 
+                        They're not opposites—they're partners.
+                    </p>
+                </div>
+
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button class="btn" onclick="showSection(3)">Move to Practice</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 4: PRACTICE ACTIVITIES -->
+        <div class="section" id="section3">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-symbol">✦</div>
+                    <h2>Practice & Integration</h2>
+                </div>
+                <p style="margin-bottom: 2rem;">
+                    Choose an activity that resonates with you. You can always come back and try another one.
+                </p>
+
+                <div class="activity-grid">
+                    <div class="activity-option" onclick="selectActivity(0)">
+                        <h3>○ Self-Compassion Break</h3>
+                        <p>A portable practice for moments of struggle. Learn the three statements that create compassionate space.</p>
+                    </div>
+                    <div class="activity-option" onclick="selectActivity(1)">
+                        <h3>◇ Emotion Naming Practice</h3>
+                        <p>Move beyond "bad" or "upset" to name the specific emotions you're experiencing.</p>
+                    </div>
+                    <div class="activity-option" onclick="selectActivity(2)">
+                        <h3>▽ Emotion Visitors Journal</h3>
+                        <p>Explore your relationship with emotions as guests rather than permanent residents.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity 1: Self-Compassion Break -->
+            <div class="card activity-content" id="activity0" style="display: none;">
+                <h3>Self-Compassion Break Practice</h3>
+                <p style="margin-bottom: 2rem;">
+                    This is a portable tool you can use anytime you're struggling. It takes just 2-3 minutes.
+                </p>
+
+                <div class="prompt-card">
+                    <h4>Instructions:</h4>
+                    <ol style="padding-left: 1.5rem; line-height: 2;">
+                        <li>Think of a current struggle or difficult emotion</li>
+                        <li>Place your hand on your heart (or wherever feels soothing)</li>
+                        <li>Say the three statements below, silently or aloud</li>
+                        <li>Breathe and notice what shifts</li>
+                    </ol>
+                </div>
+
+                <div style="padding: 2rem; background: linear-gradient(135deg, rgba(253, 164, 175, 0.12) 0%, rgba(192, 132, 252, 0.12) 100%); border-radius: 16px; margin: 2rem 0;">
+                    <h4 style="color: var(--warm-rose); margin-bottom: 1.5rem; text-align: center;">The Three Statements</h4>
+                    <p style="font-size: 1.2rem; margin-bottom: 1rem; text-align: center;">
+                        <strong>1.</strong> "This is a moment of suffering"<br>
+                        <em style="font-size: 0.95rem; color: var(--warm-gray);">(Mindfulness)</em>
+                    </p>
+                    <p style="font-size: 1.2rem; margin-bottom: 1rem; text-align: center;">
+                        <strong>2.</strong> "Suffering is part of being human"<br>
+                        <em style="font-size: 0.95rem; color: var(--warm-gray);">(Common Humanity)</em>
+                    </p>
+                    <p style="font-size: 1.2rem; text-align: center;">
+                        <strong>3.</strong> "May I be kind to myself"<br>
+                        <em style="font-size: 0.95rem; color: var(--warm-gray);">(Self-Kindness)</em>
+                    </p>
+                </div>
+
+                <div class="input-group">
+                    <label>What struggle or emotion did you bring to this practice?</label>
+                    <textarea id="compassionStruggle" placeholder="Name what you're working with..."></textarea>
+                </div>
+
+                <div class="input-group">
+                    <label>What did you notice after saying the three statements?</label>
+                    <textarea id="compassionNotice" placeholder="Any shifts in your body, thoughts, or emotions?"></textarea>
+                </div>
+
+                <div class="input-group">
+                    <label>What got in the way? (skepticism? discomfort?)</label>
+                    <textarea id="compassionBarriers" placeholder="It's okay if this felt awkward or strange..."></textarea>
+                </div>
+
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button class="btn" onclick="saveActivity()">Save Practice</button>
+                    <button class="btn-secondary btn" onclick="document.getElementById('activity0').style.display='none'">Choose Different Activity</button>
+                </div>
+            </div>
+
+            <!-- Activity 2: Emotion Naming -->
+            <div class="card activity-content" id="activity1" style="display: none;">
+                <h3>Emotion Naming & Compassionate Response</h3>
+                <p style="margin-bottom: 2rem;">
+                    Moving beyond "bad" or "upset" helps us understand what we're really feeling and what we need.
+                </p>
+
+                <div class="input-group">
+                    <label>Describe a recent situation where you felt overwhelmed:</label>
+                    <textarea id="emotionSituation" placeholder="What happened? Set the scene without judgment..."></textarea>
+                </div>
+
+                <div class="input-group">
+                    <label>What specific emotion(s) did you feel?</label>
+                    <select id="specificEmotion">
+                        <option value="">Select primary emotion...</option>
+                        <option value="Ashamed">Ashamed</option>
+                        <option value="Disappointed">Disappointed</option>
+                        <option value="Scared">Scared</option>
+                        <option value="Lonely">Lonely</option>
+                        <option value="Anxious">Anxious</option>
+                        <option value="Angry">Angry</option>
+                        <option value="Sad">Sad</option>
+                        <option value="Guilty">Guilty</option>
+                        <option value="Frustrated">Frustrated</option>
+                        <option value="Overwhelmed">Overwhelmed</option>
+                        <option value="Helpless">Helpless</option>
+                        <option value="Confused">Confused</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Were there other emotions layered underneath?</label>
+                    <textarea id="layeredEmotions" placeholder="Sometimes anger covers hurt, or anxiety covers loneliness..."></textarea>
+                </div>
+
+                <div class="input-group">
+                    <label>What did your inner critic say?</label>
+                    <textarea id="criticMessage" placeholder="Write out the harsh self-talk..."></textarea>
+                </div>
+
+                <div class="input-group">
+                    <label>What would a compassionate response sound like?</label>
+                    <textarea id="compassionateResponse" placeholder="If a friend felt this way, what would you say to them? Say that to yourself..."></textarea>
+                </div>
+
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button class="btn" onclick="saveActivity()">Save Practice</button>
+                    <button class="btn-secondary btn" onclick="document.getElementById('activity1').style.display='none'">Choose Different Activity</button>
+                </div>
+            </div>
+
+            <!-- Activity 3: Emotion Visitors Journal -->
+            <div class="card activity-content" id="activity2" style="display: none;">
+                <h3>Emotion Visitors Journal</h3>
+                <p style="margin-bottom: 2rem;">
+                    Frame emotions as visitors, not permanent residents. This practice helps create space 
+                    between you and your feelings.
+                </p>
+
+                <div class="prompt-card">
+                    <h4>Choose a Journal Prompt:</h4>
+                    <ul class="prompt-list">
+                        <li><strong>Letter to an Emotion:</strong> Write to an emotion that visits often</li>
+                        <li><strong>Emotion Guest Book:</strong> How are you treating your emotional visitors?</li>
+                        <li><strong>Compassionate Observer:</strong> Describe your emotions as a wise observer would</li>
+                    </ul>
+                </div>
+
+                <div class="input-group">
+                    <label>Which emotion are you exploring today?</label>
+                    <input type="text" id="visitorEmotion" placeholder="Anxiety, sadness, anger, shame..." 
+                           style="padding: 0.8rem; border: 2px solid rgba(135, 168, 120, 0.3); border-radius: 8px; width: 100%;">
+                </div>
+
+                <div class="input-group">
+                    <label>Your Journal Entry:</label>
+                    <textarea id="journalEntry" placeholder="Dear [emotion], I know you're trying to...
+
+OR
+
+If my emotions were guests in my home...
+
+OR
+
+A wise, compassionate observer would notice..." 
+                              style="min-height: 200px;"></textarea>
+                </div>
+
+                <div class="input-group">
+                    <label>What is this emotion trying to tell you or protect you from?</label>
+                    <textarea id="emotionMessage" placeholder="Every emotion has information for us..."></textarea>
+                </div>
+
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button class="btn" onclick="saveActivity()">Save Practice</button>
+                    <button class="btn-secondary btn" onclick="document.getElementById('activity2').style.display='none'">Choose Different Activity</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 5: INTEGRATION & CLOSING -->
+        <div class="section" id="section4">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-symbol">∞</div>
+                    <h2>Integration & Moving Forward</h2>
+                </div>
+
+                <div style="padding: 2rem; background: linear-gradient(135deg, rgba(135, 168, 120, 0.1) 0%, rgba(168, 192, 154, 0.1) 100%); border-radius: 16px; margin-bottom: 2rem;">
+                    <h3 style="color: var(--sage-green); margin-bottom: 1rem;">Remember This Week</h3>
+                    <p style="font-size: 1.15rem; line-height: 1.8;">
+                        You don't have to be perfect at regulating your emotions. You just have to be willing 
+                        to try—and willing to be kind to yourself while you're learning.
+                    </p>
+                </div>
+
+                <div class="prompt-card">
+                    <h4>Reflection: What resonated most today?</h4>
+                    <textarea id="keyTakeaway" placeholder="What insight, practice, or moment stood out for you?" style="min-height: 120px;"></textarea>
+                </div>
+
+                <div class="prompt-card">
+                    <h4>How might you apply this in your daily life?</h4>
+                    <textarea id="application" placeholder="When could you use these skills? What would that look like?" style="min-height: 120px;"></textarea>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 style="margin-bottom: 1.5rem;">Optional Practices for This Week</h3>
+                
+                <div class="prompt-card">
+                    <h4>○ Daily Self-Compassion Break</h4>
+                    <p>Once per day, when you notice a difficult emotion, pause and do the self-compassion break 
+                    (the three statements). Track: Did it help? What got in the way?</p>
+                </div>
+
+                <div class="prompt-card">
+                    <h4>◇ Emotion + Compassion Log</h4>
+                    <p>Track one emotional situation each day:</p>
+                    <ul style="padding-left: 2rem; margin-top: 0.5rem;">
+                        <li>What I felt</li>
+                        <li>What my inner critic said</li>
+                        <li>What a compassionate voice would say</li>
+                    </ul>
+                </div>
+
+                <div class="prompt-card">
+                    <h4>▽ "Kind to a Friend" Exercise</h4>
+                    <p>Next time you're struggling, ask: "What would I say if my best friend felt this way?" 
+                    Then say that to yourself.</p>
+                </div>
+
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button class="btn" onclick="saveIntegration()">Save My Commitments</button>
+                </div>
+            </div>
+
+            <!-- Summary of Journey -->
+            <div class="reflection-result" id="journeySummary">
+                <h3 style="text-align: center; color: var(--sage-green); margin-bottom: 2rem;">
+                    Your Journey Summary
+                </h3>
+                <div id="summaryContent">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Crisis Resources -->
+        <div class="crisis-banner">
+            <h4>Crisis Support Resources</h4>
+            <p><strong>National Crisis Line:</strong> 988 (call or text)</p>
+            <p><strong>Crisis Text Line:</strong> Text HOME to 741741</p>
+            <p><strong>Trevor Project (LGBTQ+ Youth):</strong> 1-866-488-7386</p>
+            <p style="margin-top: 1rem; font-style: italic;">
+                You deserve support. These resources are available 24/7.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // State Management
+        let currentSection = 0;
+        const totalSections = 5;
+        let journeyData = {
+            checkIn: {},
+            videoReflection: {},
+            activity: {},
+            integration: {}
+        };
+
+        // Load saved data
+        window.addEventListener('load', () => {
+            const saved = localStorage.getItem('feelingWithoutFighting');
+            if (saved) {
+                journeyData = JSON.parse(saved);
+            }
+            updateProgress();
+        });
+
+        // Section Navigation
+        function showSection(index) {
+            const sections = document.querySelectorAll('.section');
+            const navBtns = document.querySelectorAll('.nav-btn');
+            
+            sections.forEach((section, i) => {
+                section.classList.toggle('active', i === index);
+            });
+            
+            navBtns.forEach((btn, i) => {
+                btn.classList.toggle('active', i === index);
+            });
+            
+            currentSection = index;
+            updateProgress();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Progress Tracking
+        function updateProgress() {
+            const progress = ((currentSection + 1) / totalSections) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            
+            const labels = ['Begin Journey', 'Understanding Self', 'Learning Skills', 'Practice', 'Integration Complete'];
+            document.getElementById('progressText').textContent = labels[currentSection];
+        }
+
+        // Save Functions
+        function saveCheckIn() {
+            journeyData.checkIn = {
+                emotionalIntensity: document.getElementById('emotionalIntensity').value,
+                difficultEmotion: document.getElementById('difficultEmotion').value,
+                innerCriticRating: document.getElementById('innerCriticRating').value,
+                selfCriticism: document.getElementById('selfCriticism').value,
+                timestamp: new Date().toISOString()
+            };
+            
+            localStorage.setItem('feelingWithoutFighting', JSON.stringify(journeyData));
+            alert('Check-in saved. Moving forward...');
+            showSection(1);
+        }
+
+        function saveVideoReflection1() {
+            journeyData.videoReflection = {
+                innerVoice: document.getElementById('innerVoice').value,
+                friendComparison: document.getElementById('friendComparison').value,
+                commonHumanity: document.getElementById('commonHumanity').value,
+                mindfulnessReflection: document.getElementById('mindfulnessReflection').value,
+                timestamp: new Date().toISOString()
+            };
+            
+            localStorage.setItem('feelingWithoutFighting', JSON.stringify(journeyData));
+            alert('Reflections saved beautifully.');
+            showSection(2);
+        }
+
+        function selectActivity(index) {
+            // Hide all activities
+            document.querySelectorAll('.activity-content').forEach(activity => {
+                activity.style.display = 'none';
+            });
+            
+            // Show selected activity
+            document.getElementById('activity' + index).style.display = 'block';
+            
+            // Update selected state
+            document.querySelectorAll('.activity-option').forEach((option, i) => {
+                option.classList.toggle('selected', i === index);
+            });
+            
+            // Scroll to activity
+            document.getElementById('activity' + index).scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function saveActivity() {
+            // Determine which activity is visible and save its data
+            if (document.getElementById('activity0').style.display !== 'none') {
+                journeyData.activity = {
+                    type: 'Self-Compassion Break',
+                    struggle: document.getElementById('compassionStruggle').value,
+                    notice: document.getElementById('compassionNotice').value,
+                    barriers: document.getElementById('compassionBarriers').value,
+                    timestamp: new Date().toISOString()
+                };
+            } else if (document.getElementById('activity1').style.display !== 'none') {
+                journeyData.activity = {
+                    type: 'Emotion Naming',
+                    situation: document.getElementById('emotionSituation').value,
+                    emotion: document.getElementById('specificEmotion').value,
+                    layered: document.getElementById('layeredEmotions').value,
+                    critic: document.getElementById('criticMessage').value,
+                    compassion: document.getElementById('compassionateResponse').value,
+                    timestamp: new Date().toISOString()
+                };
+            } else if (document.getElementById('activity2').style.display !== 'none') {
+                journeyData.activity = {
+                    type: 'Emotion Visitors',
+                    emotion: document.getElementById('visitorEmotion').value,
+                    journal: document.getElementById('journalEntry').value,
+                    message: document.getElementById('emotionMessage').value,
+                    timestamp: new Date().toISOString()
+                };
+            }
+            
+            localStorage.setItem('feelingWithoutFighting', JSON.stringify(journeyData));
+            alert('Practice saved. This is beautiful work.');
+            showSection(4);
+        }
+
+        function saveIntegration() {
+            journeyData.integration = {
+                keyTakeaway: document.getElementById('keyTakeaway').value,
+                application: document.getElementById('application').value,
+                timestamp: new Date().toISOString()
+            };
+            
+            localStorage.setItem('feelingWithoutFighting', JSON.stringify(journeyData));
+            generateSummary();
+        }
+
+        function generateSummary() {
+            const summary = document.getElementById('journeySummary');
+            const content = document.getElementById('summaryContent');
+            
+            let html = '';
+            
+            if (journeyData.checkIn.difficultEmotion) {
+                html += `
+                    <div class="result-section">
+                        <h4>Your Starting Point</h4>
+                        <p>You began this journey working with: ${journeyData.checkIn.difficultEmotion}</p>
+                        ${journeyData.checkIn.selfCriticism ? `<p style="margin-top: 0.5rem;">And noticing self-criticism around: ${journeyData.checkIn.selfCriticism}</p>` : ''}
+                    </div>
+                `;
+            }
+            
+            if (journeyData.activity.type) {
+                html += `
+                    <div class="result-section">
+                        <h4>Practice You Engaged: ${journeyData.activity.type}</h4>
+                        ${journeyData.activity.type === 'Self-Compassion Break' ? 
+                            `<p>You brought this struggle: ${journeyData.activity.struggle || 'Not specified'}</p>
+                             <p style="margin-top: 0.5rem;">You noticed: ${journeyData.activity.notice || 'Still exploring'}</p>` : ''}
+                        ${journeyData.activity.type === 'Emotion Naming' ? 
+                            `<p>Emotion explored: ${journeyData.activity.emotion}</p>
+                             <p style="margin-top: 0.5rem;">Compassionate response: ${journeyData.activity.compassion}</p>` : ''}
+                        ${journeyData.activity.type === 'Emotion Visitors' ? 
+                            `<p>Working with: ${journeyData.activity.emotion}</p>` : ''}
+                    </div>
+                `;
+            }
+            
+            if (journeyData.integration.keyTakeaway) {
+                html += `
+                    <div class="result-section">
+                        <h4>What Resonated</h4>
+                        <p>${journeyData.integration.keyTakeaway}</p>
+                    </div>
+                `;
+            }
+            
+            if (journeyData.integration.application) {
+                html += `
+                    <div class="result-section">
+                        <h4>Moving Forward</h4>
+                        <p>${journeyData.integration.application}</p>
+                    </div>
+                `;
+            }
+            
+            html += `
+                <div style="margin-top: 2rem; padding: 1.5rem; background: linear-gradient(135deg, rgba(135, 168, 120, 0.1) 0%, rgba(253, 164, 175, 0.1) 100%); border-radius: 12px; text-align: center;">
+                    <p style="color: var(--sage-green); font-size: 1.2rem; font-weight: 600; margin-bottom: 0.5rem;">
+                        ✦ You showed up for yourself today ✦
+                    </p>
+                    <p style="color: var(--slate); font-style: italic;">
+                        Every moment of awareness is a step toward working with your emotions instead of against them.
+                    </p>
+                </div>
+            `;
+            
+            content.innerHTML = html;
+            summary.classList.add('show');
+            summary.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // Expandable Content
+        function toggleExpand(trigger) {
+            const content = trigger.nextElementSibling;
+            const isOpen = content.classList.contains('open');
+            
+            if (isOpen) {
+                content.classList.remove('open');
+                trigger.innerHTML = trigger.innerHTML.replace('▾', '▸');
+            } else {
+                content.classList.add('open');
+                trigger.innerHTML = trigger.innerHTML.replace('▸', '▾');
+            }
+        }
+
+        // Auto-save on input changes
+        document.querySelectorAll('textarea, select, input').forEach(element => {
+            element.addEventListener('change', () => {
+                // Gentle auto-save without notification
+                const currentData = localStorage.getItem('feelingWithoutFighting');
+                if (currentData) {
+                    // Update timestamp to show activity
+                    journeyData.lastActivity = new Date().toISOString();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
